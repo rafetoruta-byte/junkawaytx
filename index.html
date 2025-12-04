@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JunkAway TX — Junk Removal in Fulshear, TX</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <!-- React + ReactDOM via CDN -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <!-- Babel for JSX in the browser (suitable for simple static sites) -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <!-- Main app -->
+    <script type="text/babel">
+      const {useState} = React;
+
+      function App() {
+        const [submitted, setSubmitted] = useState(false);
+
+        return (
+          <div className="site">
+            <header className="site-header">
+              <div className="brand">
+                <img src="/assets/logo.png" alt="JunkAway logo" className="logo"/>
+                <div>
+                  <h1>JunkAway TX</h1>
+                  <p className="tag">Local • Fast • Affordable — Fulshear & Surrounding</p>
+                </div>
+              </div>
+              <div className="contact">
+                <a href="tel:2815094928" className="call">Call / Text: 281-509-4928</a>
+                <a href="mailto:rafetoruta@icloud.com" className="email">rafetoruta@icloud.com</a>
+              </div>
+            </header>
+
+            <main className="hero">
+              <img src="/assets/hero.jpg" alt="Junk truck loaded" className="hero-img"/>
+              <div className="hero-text">
+                <h2>Professional Junk Removal in Fulshear, TX</h2>
+                <p>Fast, friendly, eco-minded junk removal for homes and businesses. Same-day and next-day availability.</p>
+                <a className="cta" href="#booking">Book Now</a>
+              </div>
+            </main>
+
+            <section className="services">
+              <h3>Our Services</h3>
+              <ul>
+                <li>Furniture & Appliance Removal</li>
+                <li>Yard Waste & Debris</li>
+                <li>Hot Tub & Shed Removal</li>
+                <li>Estate & Rental Cleanouts</li>
+              </ul>
+            </section>
+
+            <section className="pricing">
+              <h3>Typical Pricing</h3>
+              <div className="prices">
+                <div className="card">
+                  <strong>Minimum Load</strong>
+                  <div className="price">$75–$125</div>
+                </div>
+                <div className="card">
+                  <strong>Half Load</strong>
+                  <div className="price">$275–$350</div>
+                </div>
+                <div className="card">
+                  <strong>Full Load</strong>
+                  <div className="price">$450–$600</div>
+                </div>
+              </div>
+            </section>
+
+            <section id="booking" className="booking">
+              <h3>Request a Quote</h3>
+              {!submitted ? (
+              <form onSubmit={(e)=>{ e.preventDefault(); setSubmitted(true); }} className="form">
+                <input name="name" placeholder="Your name" required/>
+                <input name="phone" placeholder="Phone" required/>
+                <input name="address" placeholder="Address or service area"/>
+                <input name="items" placeholder="Items to remove (short)"/>
+                <textarea name="notes" placeholder="Additional notes or a photos link"></textarea>
+                <button type="submit" className="btn">Send Request</button>
+              </form>
+              ) : (
+                <div className="thanks">
+                  <p>Thanks! We received your request. We will call or text shortly at 281-509-4928.</p>
+                  <p>If you prefer, email us at <a href="mailto:rafetoruta@icloud.com">rafetoruta@icloud.com</a>.</p>
+                </div>
+              )}
+            </section>
+
+            <footer className="site-footer">
+              <p>© JunkAway TX — Fully Insured • Local • Reliable</p>
+            </footer>
+          </div>
+        );
+      }
+
+      ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+    </script>
+  </body>
+</html>

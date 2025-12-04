@@ -1,0 +1,26 @@
+
+/* Simple responsive styles */
+body{font-family:Inter, system-ui, -apple-system, 'Helvetica Neue', Arial; margin:0; color:#122; background:#fff;}
+.site-header{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-bottom:1px solid #eee;}
+.brand{display:flex;align-items:center;gap:12px;}
+.logo{width:72px;height:72px;object-fit:contain;border-radius:8px;}
+.tag{margin:0;color:#556;}
+.contact a{display:block;text-decoration:none;color:#0b61a6;margin-bottom:6px;}
+.hero{display:flex;flex-direction:column;align-items:center;position:relative;}
+.hero-img{width:100%;max-height:420px;object-fit:cover;}
+.hero-text{position:absolute;left:24px;top:40px;background:rgba(255,255,255,0.9);padding:24px;border-radius:10px;max-width:520px;}
+.hero-text h2{margin:0 0 8px 0;font-size:28px;}
+.cta{display:inline-block;padding:10px 16px;background:#0b61a6;color:#fff;border-radius:8px;text-decoration:none;margin-top:8px;}
+.services, .pricing, .booking{max-width:1100px;margin:40px auto;padding:0 24px;}
+.prices{display:flex;gap:12px;flex-wrap:wrap;}
+.card{flex:1;min-width:200px;background:#f9f9f9;padding:16px;border-radius:8px;text-align:center;}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.form input, .form textarea{padding:10px;border:1px solid #ddd;border-radius:6px;width:100%;box-sizing:border-box;}
+.form textarea{grid-column:1 / -1;height:120px;}
+.btn{grid-column:1 / -1;padding:12px;border:none;background:#0b61a6;color:#fff;border-radius:8px;cursor:pointer;}
+.thanks{background:#eef9f1;padding:16px;border-radius:8px;}
+.site-footer{padding:24px;text-align:center;color:#667;}
+@media(max-width:720px){
+  .hero-text{position:static;margin: -60px 16px 20px 16px; max-width:none;}
+  .form{grid-template-columns:1fr;}
+}
